@@ -12,6 +12,7 @@
     />
   </head>
   <body>
+    <div id="announcement-banner" class="announcement-banner hidden" role="status"></div>
     <header>
       <h1>Mergington High School</h1>
       <h2>Extracurricular Activities</h2>
@@ -22,6 +23,9 @@
             <span>Login</span>
           </button>
           <div id="user-info" class="hidden">
+            <button id="announcements-button" class="header-action-button" type="button" aria-label="Manage announcements">
+              Announcements
+            </button>
             <span id="display-name"></span>
             <button id="logout-button">Logout</button>
           </div>
@@ -111,6 +115,43 @@
           <input type="hidden" id="activity" value="" />
           <button type="submit">Register</button>
         </form>
+      </div>
+    </div>
+
+    <!-- Announcements Modal -->
+    <div id="announcements-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="announcements-title">
+      <div class="modal-content announcements-modal-content">
+        <button class="close-announcements-modal" type="button" aria-label="Close announcements">&times;</button>
+        <h3 id="announcements-title">Announcements</h3>
+
+        <form id="announcement-form">
+          <input type="hidden" id="announcement-id" value="" />
+          <div class="form-group">
+            <label for="announcement-message">Message:</label>
+            <textarea id="announcement-message" required maxlength="500" placeholder="Write an announcement"></textarea>
+          </div>
+          <div class="announcement-date-grid">
+            <div class="form-group">
+              <label for="announcement-start">Start date (optional):</label>
+              <input type="date" id="announcement-start" />
+            </div>
+            <div class="form-group">
+              <label for="announcement-expiration">Expiration date:</label>
+              <input type="date" id="announcement-expiration" required />
+            </div>
+          </div>
+          <div class="announcement-form-actions">
+            <button type="button" id="announcement-reset" class="secondary-button">Clear</button>
+            <button type="submit" id="announcement-submit">Add announcement</button>
+          </div>
+          <div id="announcement-message-status" class="hidden message"></div>
+        </form>
+
+        <div class="announcement-list-heading">
+          <h4>Existing announcements</h4>
+          <span id="announcement-count"></span>
+        </div>
+        <div id="announcement-list" class="announcement-list"></div>
       </div>
     </div>
 
