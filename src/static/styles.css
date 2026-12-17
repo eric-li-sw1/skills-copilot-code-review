@@ -666,9 +666,183 @@ footer {
 }
 
 .announcement-banner {
-  background-color: var(--success);
+  background: linear-gradient(90deg, #155b35, #2e7d32);
   color: white;
   text-align: center;
-  padding: 15px;
-  font-weight: bold;
+  padding: 12px 18px;
+  font-weight: 700;
+  border-radius: 5px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 6px rgba(21, 91, 53, 0.18);
+}
+
+.header-action-button {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.14);
+  color: white;
+  border-radius: 20px;
+  padding: 5px 11px;
+  cursor: pointer;
+}
+
+.header-action-button:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.announcements-modal-content {
+  max-width: 720px;
+  max-height: 86vh;
+  overflow-y: auto;
+}
+
+.close-announcements-modal {
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+#announcement-form textarea {
+  width: 100%;
+  min-height: 82px;
+  resize: vertical;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font: inherit;
+}
+
+.announcement-date-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.announcement-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.secondary-button {
+  background: var(--background) !important;
+  color: var(--text-primary) !important;
+}
+
+.announcement-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 18px 0 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+.announcement-list-heading h4 {
+  color: var(--primary);
+}
+
+#announcement-count {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.announcement-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.announcement-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fafafa;
+}
+
+.announcement-item-message {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.announcement-item-dates {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  margin-top: 3px;
+}
+
+.announcement-status {
+  border-radius: 20px;
+  padding: 3px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.announcement-status.active {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.announcement-status.inactive {
+  background: var(--border-light);
+  color: var(--text-secondary);
+}
+
+.announcement-item-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.announcement-edit,
+.announcement-delete {
+  padding: 5px 8px !important;
+  font-size: 0.78rem !important;
+}
+
+.announcement-edit {
+  background: var(--primary) !important;
+}
+
+.announcement-delete {
+  background: var(--error) !important;
+}
+
+.announcement-loading,
+.announcement-empty {
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 18px 8px;
+}
+
+@media (max-width: 767px) {
+  #user-controls {
+    position: static;
+    margin-top: 10px;
+  }
+
+  #user-info {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .announcement-date-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .announcement-item {
+    grid-template-columns: 1fr;
+  }
+
+  .announcement-status {
+    justify-self: start;
+  }
 }

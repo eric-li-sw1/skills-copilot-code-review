@@ -31,7 +31,11 @@ A super simple FastAPI application that allows students to view and sign up for 
 | ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
 | GET    | `/activities`                                                     | Get all activities with their details and current participant count |
 | POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity                                             |
-
+| GET     | `/announcements`                                                  | Get currently active announcements                                  |
+| GET     | `/announcements/all?teacher_username=...`                          | Get all announcements for a signed-in teacher                        |
+| POST    | `/announcements?teacher_username=...`                              | Create an announcement for a signed-in teacher                        |
+| PUT     | `/announcements/{id}?teacher_username=...`                         | Modify an announcement for a signed-in teacher                        |
+| DELETE  | `/announcements/{id}?teacher_username=...`                         | Delete an announcement for a signed-in teacher                        |
 ## Data Model
 
 The application uses a simple data model with meaningful identifiers:
